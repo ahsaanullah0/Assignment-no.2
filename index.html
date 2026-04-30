@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Timer (Pomodoro)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Focus timer</p>
+        <h1>Study Timer</h1>
+        <p class="subtitle">Custom work/break intervals, session history, and daily productivity score.</p>
+      </div>
+      <div class="badge">Pomodoro</div>
+    </header>
+
+    <main class="grid-layout">
+      <section class="panel settings-panel">
+        <h2>Timer settings</h2>
+        <form id="settingsForm">
+          <label>
+            Focus task
+            <input type="text" id="focusTask" placeholder="What are you working on?" />
+          </label>
+          <label>
+            Work duration
+            <input type="number" id="workDuration" min="5" step="1" />
+            <span>minutes</span>
+          </label>
+          <label>
+            Short break
+            <input type="number" id="shortBreakDuration" min="1" step="1" />
+            <span>minutes</span>
+          </label>
+          <label>
+            Long break
+            <input type="number" id="longBreakDuration" min="5" step="1" />
+            <span>minutes</span>
+          </label>
+          <label>
+            Sessions before long break
+            <input type="number" id="sessionsBeforeLongBreak" min="2" step="1" />
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="autoStartNext" />
+            Auto-start next interval
+          </label>
+          <div class="button-row">
+            <button type="button" id="applySettings">Apply</button>
+            <button type="button" id="restoreDefaults">Defaults</button>
+          </div>
+          <div class="settings-help">
+            <p class="help-title">Quick tips</p>
+            <ul>
+              <li>Set one main task and stay focused for each session.</li>
+              <li>Use breaks to move, hydrate, and reset your mind.</li>
+              <li>Review your history to see consistent progress.</li>
+            </ul>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel timer-panel">
+        <h2>Focus timer</h2>
+        <div class="timer-card">
+          <div class="timer-top">
+            <p class="timer-mode" id="timerMode">Work</p>
+            <span class="status-pill" id="timerStatus">Ready to focus</span>
+          </div>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="task-line">
+            <strong>Task:</strong> <span id="currentTask">No task set</span>
+          </div>
+          <div class="controls">
+            <button id="startPauseButton">Start</button>
+            <button id="resetButton">Reset</button>
+          </div>
+          <div class="details">
+            <span id="cycleText">Cycle 1 of 4</span>
+            <span id="sessionText">Completed sessions: 0</span>
+          </div>
+          <div class="next-session" id="nextSessionText">Next: Short break</div>
+        </div>
+      </section>
+
+      <section class="panel productivity-panel">
+        <h2>Productivity score</h2>
+        <div class="score-card">
+          <div class="score-value" id="productivityScore">0</div>
+          <p class="score-label">Today's score</p>
+          <p id="productivitySummary">Complete more focus sessions to improve your score.</p>
+          <div class="score-stats">
+            <div>
+              <strong id="todaySessions">0</strong>
+              <span>Focus sessions</span>
+            </div>
+            <div>
+              <strong id="todayMinutes">0</strong>
+              <span>Focused minutes</span>
+            </div>
+          </div>
+          <div class="goal-card">
+            <p>Daily goal progress</p>
+            <div class="goal-bar"><div class="goal-fill" id="goalFill"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-header">
+          <h2>Session history</h2>
+          <button id="clearHistory">Clear</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <p class="empty-state">No sessions recorded yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Built for focused study, easy scheduling, and daily progress tracking.</p>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
